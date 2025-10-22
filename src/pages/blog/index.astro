@@ -1,12 +1,20 @@
 ---
 import Base from '../../layouts/Base.astro'
+import fs from 'fs'
+import path from 'path'
+import { parseMarkdownFile } from '../../utils/markdown.js'
 
-// Use Vite's import.meta.glob to load markdown posts via the markdown integration
-const modules = import.meta.glob('../../content/articles/*.md', { eager: true });
-let posts = Object.entries(modules).map(([path, mod]) => {
-  const slug = path.split('/').pop().replace(/\.md$/, '')
-  return { slug, ...mod };
-});
+const postsDir = path.resolve(process.cwd(), 'src/content/articles')
+let posts = []
+try {
+  const files = fs.readdirSync(postsDir).filter(f => f.endsWith('.md'))
+  for (const f of files) {
+    const full = path.join(postsDir, f)
+    const slug = f.replace(/\.md$/, '')
+    const parsed = await parseMarkdownFile(full)
+    posts.push({ slug, frontmatter: parsed.frontmatter })
+  }
+} catch (e) { }
 ---
 <Base title="Blog - OPA" description="Articles">
   <h2 class="text-2xl font-semibold mb-6">Blog</h2>
