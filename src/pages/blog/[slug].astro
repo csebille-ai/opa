@@ -5,7 +5,7 @@ import path from 'path'
 import { parseMarkdownFile } from '../../utils/markdown.js'
 const slug = Astro.params.slug
 
-const file = path.resolve(Astro.root, `src/content/articles/${slug}.md`)
+const file = path.resolve(process.cwd(), `src/content/articles/${slug}.md`)
 let frontmatter = { title: slug, date: new Date().toISOString(), description: '' }
 let html = '<p>Article introuvable</p>'
 try {
