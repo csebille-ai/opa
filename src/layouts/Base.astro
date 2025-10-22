@@ -1,7 +1,7 @@
 ---
 import Header from '../components/Header.astro'
 import Footer from '../components/Footer.astro'
-const { title = 'OPA', description = 'Site OPA' } = Astro.props || {}
+const { title = 'OPA', description = 'Site OPA', ogImage } = Astro.props || {}
 ---
 <!doctype html>
 <html lang="fr">
@@ -10,6 +10,7 @@ const { title = 'OPA', description = 'Site OPA' } = Astro.props || {}
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+  {ogImage ? <meta property="og:image" content={ogImage} /> : null}
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>

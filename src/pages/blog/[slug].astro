@@ -1,14 +1,21 @@
 ---
+export const prerender = false;
 import Article from '../../layouts/Article.astro'
+import path from 'path'
+import { parseMarkdownFile } from '../../utils/markdown.js'
 const slug = Astro.params.slug
 
-// Use import.meta.glob to fetch the markdown module if available
-const modules = import.meta.glob('../../content/articles/*.md', { eager: true });
-const key = `../../content/articles/${slug}.md`;
-const module = modules[key];
-const Post = module?.default;
-const frontmatter = module?.frontmatter || { title: slug, date: new Date().toISOString(), description: '' };
+const file = path.resolve(Astro.root, `src/content/articles/${slug}.md`)
+let frontmatter = { title: slug, date: new Date().toISOString(), description: '' }
+let html = '<p>Article introuvable</p>'
+try {
+  const parsed = await parseMarkdownFile(file)
+  frontmatter = parsed.frontmatter || frontmatter
+  html = parsed.html
+} catch (e) {
+  console.warn('Markdown parse error', e)
+}
 ---
 <Article title={frontmatter.title} date={frontmatter.date} description={frontmatter.description}>
-  {Post ? <Post /> : <div class="prose">Article introuvable</div>}
+  <div class="prose" innerHTML={html}></div>
 </Article>
