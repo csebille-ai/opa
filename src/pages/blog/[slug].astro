@@ -1,0 +1,12 @@
+---
+import { readFileSync } from 'fs'
+import path from 'path'
+import Article from '../../layouts/Article.astro'
+const slug = Astro.params.slug
+const file = path.resolve(Astro.root, `src/content/articles/${slug}.md`)
+let md = ''
+try { md = readFileSync(file, 'utf8') } catch(e){ md = '# Article introuvable' }
+---
+<Article title={slug} date={new Date().toISOString()}>
+  <div class="prose" innerHTML={md}></div>
+</Article>

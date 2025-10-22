@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro'
+import fs from 'fs'
+import path from 'path'
+// Simple listing example (no pagination)
+const postsDir = path.resolve(Astro.root, 'src/content/articles')
+let posts = []
+try { posts = fs.readdirSync(postsDir).filter(f => f.endsWith('.md')) } catch(e){ }
+---
+<Base title="Blog - OPA" description="Articles">
+  <h2 class="text-2xl font-semibold mb-6">Blog</h2>
+  <ul class="space-y-4">
+    {posts.map(p => {
+      const slug = p.replace(/\.md$/, '')
+      return (<li><a href={`/blog/${slug}/`} class="text-violet-600 underline">{slug}</a></li>)
+    })}
+  </ul>
+</Base>
