@@ -1,6 +1,7 @@
 ---
 import Base from './Base.astro'
 const { title, description, date, ogImage } = Astro.props || {}
+---
 <Base title={title} description={description}>
   <head>
     {ogImage ? <meta property="og:image" content={ogImage} /> : null}
