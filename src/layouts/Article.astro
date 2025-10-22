@@ -1,8 +1,12 @@
 ---
 import Base from './Base.astro'
-const { title, description, date } = Astro.props || {}
----
+const { title, description, date, ogImage } = Astro.props || {}
 <Base title={title} description={description}>
+  <head>
+    {ogImage ? <meta property="og:image" content={ogImage} /> : null}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+  </head>
   <article class="prose prose-lg mx-auto">
     <header class="mb-6">
       <h1 class="text-3xl font-bold">{title}</h1>

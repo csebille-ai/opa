@@ -5,9 +5,10 @@ const slug = Astro.params.slug
 // Use import.meta.glob to fetch the markdown module if available
 const modules = import.meta.glob('../../content/articles/*.md', { eager: true });
 const key = `../../content/articles/${slug}.md`;
-const Post = modules[key]?.default;
-const frontmatter = modules[key]?.frontmatter || { title: slug, date: new Date().toISOString() };
+const module = modules[key];
+const Post = module?.default;
+const frontmatter = module?.frontmatter || { title: slug, date: new Date().toISOString(), description: '' };
 ---
-<Article title={slug} date={new Date().toISOString()}>
-  <div class="prose" innerHTML={md}></div>
+<Article title={frontmatter.title} date={frontmatter.date} description={frontmatter.description}>
+  {Post ? <Post /> : <div class="prose">Article introuvable</div>}
 </Article>
