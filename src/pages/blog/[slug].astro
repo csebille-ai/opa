@@ -1,11 +1,12 @@
 ---
-import { readFileSync } from 'fs'
-import path from 'path'
 import Article from '../../layouts/Article.astro'
 const slug = Astro.params.slug
-const file = path.resolve(Astro.root, `src/content/articles/${slug}.md`)
-let md = ''
-try { md = readFileSync(file, 'utf8') } catch(e){ md = '# Article introuvable' }
+
+// Use import.meta.glob to fetch the markdown module if available
+const modules = import.meta.glob('../../content/articles/*.md', { eager: true });
+const key = `../../content/articles/${slug}.md`;
+const Post = modules[key]?.default;
+const frontmatter = modules[key]?.frontmatter || { title: slug, date: new Date().toISOString() };
 ---
 <Article title={slug} date={new Date().toISOString()}>
   <div class="prose" innerHTML={md}></div>
