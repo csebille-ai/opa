@@ -1,8 +1,15 @@
 ---
-export const prerender = false;
 import Article from '../../layouts/Article.astro'
 import path from 'path'
+import fs from 'fs'
 import { parseMarkdownFile } from '../../utils/markdown.js'
+
+export async function getStaticPaths() {
+  const postsDir = path.resolve(process.cwd(), 'src/content/articles')
+  const files = fs.readdirSync(postsDir).filter(f => f.endsWith('.md'))
+  return files.map(f => ({ params: { slug: f.replace(/\.md$/, '') } }))
+}
+
 const slug = Astro.params.slug
 
 const file = path.resolve(process.cwd(), `src/content/articles/${slug}.md`)
@@ -16,6 +23,7 @@ try {
   console.warn('Markdown parse error', e)
 }
 ---
+
 <Article title={frontmatter.title} date={frontmatter.date} description={frontmatter.description}>
-  <div class="prose" innerHTML={html}></div>
+  <div class="prose" set:html={html}></div>
 </Article>
